@@ -26,3 +26,18 @@ For my lil sis, *duhhh...*
 ## What is its purpose?
 ***insert musical sounds and off key piano notes being played by a grizzly bear***
 
+
+
+## Bill of materials
+
+| Part | Quantity | Unit price (USD) | Supplier |
+| --- | ---: | ---: | --- |
+| Bourns PTA1543-2010CIB103 slide potentiometer | 2 | $1.84 | [Mouser](https://www.mouser.com/ProductDetail/Bourns/PTA1543-2010CIB103?qs=9fn1gpisni6bThVuvBFkDQ%3D%3D) |
+| Alps EC11E15244B2 encoder | 1 | $5.00 | [DigiKey](https://www.digikey.com/en/products/detail/alps-alpine/EC11E15244B2/19529170) |
+| Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4960/14302512) |
+| Waveshare ESP32-S3-Zero 25081 | 1 | $7.49 | [AliExpress](https://nl.aliexpress.com/item/1005007004089798.html) |
+| Midiboard bare PCB fabrication | 1 order | $15.89 | [JLCPCB](https://jlcpcb.com/quote) |
+| Kailh Choc low-profile switches | 3 | $2.52 | [AliExpress](https://www.aliexpress.com/item/1005008883418065.html) |
+| MBK 1u Choc V1 keycap | 3 | $0.38 | [Keebio](https://keeb.io/products/mbk-keycaps?variant=40261007147102) |
+
+**Parts total: $43.71.** The capacitive touch electrodes are part of the fabricated PCB. Shipping and taxes are still to be confirmed. See [BOM.csv](BOM.csv) for the Half Life export.
