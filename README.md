@@ -35,9 +35,9 @@ For my lil sis, *duhhh...*
 | Bourns PTA1543-2010CIB103 slide potentiometer | 2 | $1.84 | [Mouser](https://www.mouser.com/ProductDetail/Bourns/PTA1543-2010CIB103?qs=9fn1gpisni6bThVuvBFkDQ%3D%3D) |
 | Alps EC11E15244B2 encoder | 1 | $5.00 | [DigiKey](https://www.digikey.com/en/products/detail/alps-alpine/EC11E15244B2/19529170) |
 | Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4960/14302512) |
-| Waveshare ESP32-S3-Zero 25081 | 1 | $7.49 | [AliExpress](https://nl.aliexpress.com/item/1005007004089798.html) |
+| Behogan ESP32-S3 Zero-compatible boards, pack of 2 | 1 | $13.41 | [Amazon.nl](https://www.amazon.nl/dp/B0FN3T15B3) |
 | MidiBoard bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB order](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
 | Kailh Choc low-profile switches | 3 | $2.52 | [AliExpress](https://www.aliexpress.com/item/1005008883418065.html) |
 | MBK 1u Choc V1 keycap | 3 | $0.38 | [Keebio](https://keeb.io/products/mbk-keycaps?variant=40261007147102) |
 
-**Parts total: $31.80. The PCB price is €3.64 converted to approximately $3.98 on 29 November 2026.** The capacitive touch electrodes are part of the fabricated PCB. Shipping and taxes are still to be confirmed. See [BOM.csv](BOM.csv) for the Half Life export.
+**Parts total: $37.72. The ESP32 pack cost €12.26; pinout and footprint compatibility still need confirmation. The PCB price is €3.64 converted to approximately $3.98 on 29 November 2026.** The capacitive touch electrodes are part of the fabricated PCB. Shipping and taxes are still to be confirmed. See [BOM.csv](BOM.csv) for the Half Life export.
