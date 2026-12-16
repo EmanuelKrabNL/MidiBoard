@@ -16,8 +16,15 @@ I have put the letters of the notes on the midi device which is supported by the
 The left mechanical switch makes you go an octave lower, the right one makes you go an octave higher, and the middle one plays a random key!
 The left slider 'does' the audio/volume, and the right one modulation!
 Ive also added lights cause why not!
+
+
 <img width="780" height="781" alt="PCBfullMidiboard" src="https://github.com/user-attachments/assets/58c155f2-f3ca-4112-a641-4f0e96289148" />
 <img width="1377" height="768" alt="SchematicsMidiboard" src="https://github.com/user-attachments/assets/9d1ade43-c5cc-4bfa-b06e-8998b87861ad" />
+<img width="1130" height="670" alt="image" src="https://github.com/user-attachments/assets/2a0da664-1e10-4d49-9f66-0e3644ad7894" />
+<img width="787" height="677" alt="image" src="https://github.com/user-attachments/assets/845ce102-3e3c-471e-8651-b4e14ba0e8c9" />
+
+
+
 
 
 ## Why have i made this?
