@@ -34,8 +34,8 @@ For my lil sis, *duhhh...*
 
 ## how do i actually use this thing?
 
-1. Grab a USB-C data cable and plug it into your computer. Flash CircuitPython for the Waveshare ESP32-S3-Zero (https://circuitpython.org/board/waveshare_esp32_s3_zero/).
-2. Open the library bundle (https://circuitpython.org/libraries) for your CircuitPython version. Copy `adafruit_midi`, `adafruit_hid`, `neopixel.mpy` and `adafruit_pixelbuf.mpy` (if it's in the bundle) into `CIRCUITPY/lib`. Then put `firmware/boot.py` and `firmware/code.py` straight onto the `CIRCUITPY` drive. Unplug it and plug it back in. Leave the pads alone for a sec while it figures out what no touch feels like lol.
+1. Grab a USB-C data cable and plug it into your computer. Flash [CircuitPython for the Waveshare ESP32-S3-Zero](https://circuitpython.org/board/waveshare_esp32_s3_zero/).
+2. Open the [library bundle](https://circuitpython.org/libraries) for your CircuitPython version. Copy adafruit_midi, adafruit_hid, neopixel.mpy and adafruit_pixelbuf.mpy (if it's in the bundle) into CIRCUITPY/lib. Then put [boot.py](firmware/boot.py) and [code.py](firmware/code.py) straight onto the CIRCUITPY drive. Unplug it and plug it back in. Leave the pads alone for a sec while it figures out what no touch feels like lol.
 3. Pick CircuitPython as the USB MIDI input in your music app and load an instrument. The copper pads go from C to B. The three clicky keys are octave down, random note and octave up. The left slider does volume (CC7), the right one does modulation (CC1), and the dial changes your computer's volume. The dial can click too, but i didnt wire up the click.
 
 | Control | ESP32-S3 pins |
@@ -50,8 +50,8 @@ For my lil sis, *duhhh...*
 
 ![MidiBoard schematic with 5 V LED supply and data buffer](Images/MidiBoard-schematic.png)
 
-- The RGB leds now get 5 V from USB. Each led gets a 100 nF cap, and the 3.3 V data goes through a buffer and a 330 Ω resistor before it hits the first led. The buffer gets its own 100 nF cap too. I put the `Images/Midiboard.svg`, `Production/Midiboard.kicad_pro` and `Production/MidiBoard-gerbers.zip` here.
-- I already ordered the `Midiboard.zip`. The leds get 3.3 V on those, so if i build one just for MIDI i can leave D1–D3 empty. I still need to buy the extra RGB parts. The JLCPCB calculator showed €1.87 on sale or €3.75 normally for five 97 × 98 mm two-layer boards, before they check the Gerbers and add tax and shipping.
+- The RGB leds now get 5 V from USB. Each led gets a 100 nF cap, and the 3.3 V data goes through a buffer and a 330 Ω resistor before it hits the first led. The buffer gets its own 100 nF cap too. I put the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro) and [Gerbers](Production/MidiBoard-gerbers.zip) here.
+- I already ordered the [original boards](Midiboard.zip). The leds get 3.3 V on those, so if i build one just for MIDI i can leave D1–D3 empty. I still need to buy the extra RGB parts. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 on sale or €3.75 normally for five 97 × 98 mm two-layer boards, before they check the Gerbers and add tax and shipping.
 - I drew U1 for the Waveshare ESP32-S3-Zero. The one i got from Amazon is from Behogan, so im gonna check the pin labels and see if it fits before soldering it.
 - KiCad 10.0.4 found zero electrical or design-rule errors. I kept the original led slots and used 0.24 mm copper clearance around the routed edges and slots. JLCPCB's minimum is 0.20 mm. I still have to try the updated board and firmware on real hardware.
 
@@ -59,15 +59,15 @@ For my lil sis, *duhhh...*
 
 | Part | Quantity | Unit price (USD) | Supplier |
 | --- | ---: | ---: | --- |
-| Bourns PTA1543-2010CIB103 slide potentiometer | 2 | $1.84 | Mouser |
-| Rotary Encoder EC11 20mm with push button | 1 | $0.82 | Tinytronics |
-| Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | DigiKey |
-| Behogan ESP32-S3 Zero-compatible boards, pack of 2 | 1 | $13.41 | Amazon.nl |
-| MidiBoard bare PCB fabrication, pack of 5 | 1 | $3.98 | JLCPCB |
-| Kailh Choc low-profile switches | 3 | $2.52 | AliExpress |
-| MBK 1u Choc V1 keycap | 3 | $0.38 | Keebio |
-| U2 TI SN74AHCT1G125DBVR 5 V logic buffer (SOT-23-5) | 1 | $0.16 | DigiKey |
-| R1 Yageo RC0805FR-07330RL 330 ohm 0805 resistor | 1 | $0.11 | DigiKey |
-| C1-C4 Samsung CL21B104KBCNNNC 100 nF 50 V X7R 0805 capacitors | 4 | $0.12 | DigiKey |
+| Bourns PTA1543-2010CIB103 slide potentiometer | 2 | $1.84 | [Mouser](https://www.mouser.com/ProductDetail/Bourns/PTA1543-2010CIB103?qs=9fn1gpisni6bThVuvBFkDQ%3D%3D) |
+| Rotary Encoder EC11 20mm with push button | 1 | $0.82 | [Tinytronics](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/rotary-encoders/rotary-encoder-ec11-20mm) |
+| Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4960/14302512) |
+| Behogan ESP32-S3 Zero-compatible boards, pack of 2 | 1 | $13.41 | [Amazon.nl](https://www.amazon.nl/dp/B0FN3T15B3) |
+| MidiBoard bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
+| Kailh Choc low-profile switches | 3 | $2.52 | [AliExpress](https://www.aliexpress.com/item/1005008883418065.html) |
+| MBK 1u Choc V1 keycap | 3 | $0.38 | [Keebio](https://keeb.io/products/mbk-keycaps?variant=40261007147102) |
+| U2 TI SN74AHCT1G125DBVR 5 V logic buffer (SOT-23-5) | 1 | $0.16 | [DigiKey](https://www.digikey.nl/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028) |
+| R1 Yageo RC0805FR-07330RL 330 ohm 0805 resistor | 1 | $0.11 | [DigiKey](https://www.digikey.nl/en/products/detail/yageo/RC0805FR-07330RL/727866) |
+| C1-C4 Samsung CL21B104KBCNNNC 100 nF 50 V X7R 0805 capacitors | 4 | $0.12 | [DigiKey](https://www.digikey.nl/en/products/detail/samsung-electro-mechanics/CL21B104KBCNNNC/3886661) |
 
-**Parts total: $34.29 including the original PCB order and the planned RGB parts.** Fabrication of the updated board is a separate estimate. Shared shipping is pending. The touch electrodes are part of the PCB. The exact shop links are in `BOM.csv`.
+**Parts total: $34.29 including the original PCB order and the planned RGB parts.** Fabrication of the updated board is a separate estimate. Shared shipping is pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
