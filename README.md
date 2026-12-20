@@ -1,6 +1,6 @@
 # MIDIBOARD
 
-![MidiBoard Rev B 3D render](Images/MidiBoard-rev-b.png)
+![MidiBoard 3D render](Images/MidiBoard-render.png)
 
 ## What is this project?
 Well, basically a simplified mini keyboard for my little sister.
@@ -46,14 +46,14 @@ For my lil sis, *duhhh...*
 | Volume / modulation sliders | GPIO10 / GPIO11 |
 | Three RGB LEDs | GPIO12 through U2 and R1 |
 
-## PCB revisions
+## PCB design and fabrication
 
-![MidiBoard Rev B schematic with 5 V LED supply and data buffer](Images/MidiBoard-rev-b-schematic.png)
+![MidiBoard schematic with 5 V LED supply and data buffer](Images/MidiBoard-schematic.png)
 
-- **Rev B** is the current KiCad design. The RGB LEDs run from USB 5 V. They have one 100 nF bypass capacitor each, and a 330 Ω DIN resistor after a 3.3 V-to-5 V buffer. The buffer has its own 100 nF capacitor. See the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro), and [Rev B Gerbers](Production/MidiBoard-rev-b-gerbers.zip).
-- **Rev A** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The Rev B RGB parts in the list below are planned purchases. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 promotional / €3.75 standard fabrication for five 97 × 98 mm two-layer boards before Gerber review, tax and delivery.
+- **The updated board** is the current KiCad design. The RGB LEDs run from USB 5 V. They have one 100 nF bypass capacitor each, and a 330 Ω DIN resistor after a 3.3 V-to-5 V buffer. The buffer has its own 100 nF capacitor. See the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro), and [Updated Gerbers](Production/MidiBoard-gerbers.zip).
+- **The original board** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The additional RGB parts in the list below are planned purchases. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 promotional / €3.75 standard fabrication for five 97 × 98 mm two-layer boards before Gerber review, tax and delivery.
 - U1 was designed for the Waveshare ESP32-S3-Zero pinout. The Amazon pack is a Behogan version. Check the actual module pin labels and physical fit before soldering it.
-- KiCad 10.0.4 reports zero electrical or design-rule violations on Rev B. I kept the original LED slots and used a 0.24 mm copper-to-edge rule for routed edges and slots. JLCPCB specifies a 0.20 mm fabrication minimum. The revised board and firmware still need a physical build test.
+- KiCad 10.0.4 reports zero electrical or design-rule violations on the updated board. I kept the original LED slots and used a 0.24 mm copper-to-edge rule for routed edges and slots. JLCPCB specifies a 0.20 mm fabrication minimum. The revised board and firmware still need a physical build test.
 
 ## Bill of materials
 
@@ -63,11 +63,11 @@ For my lil sis, *duhhh...*
 | Rotary Encoder EC11 20mm with push button | 1 | $0.82 | [Tinytronics](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/rotary-encoders/rotary-encoder-ec11-20mm) |
 | Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4960/14302512) |
 | Behogan ESP32-S3 Zero-compatible boards, pack of 2 | 1 | $13.41 | [Amazon.nl](https://www.amazon.nl/dp/B0FN3T15B3) |
-| MidiBoard Rev A bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
+| MidiBoard bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
 | Kailh Choc low-profile switches | 3 | $2.52 | [AliExpress](https://www.aliexpress.com/item/1005008883418065.html) |
 | MBK 1u Choc V1 keycap | 3 | $0.38 | [Keebio](https://keeb.io/products/mbk-keycaps?variant=40261007147102) |
 | U2 TI SN74AHCT1G125DBVR 5 V logic buffer (SOT-23-5) | 1 | $0.16 | [DigiKey](https://www.digikey.nl/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028) |
 | R1 Yageo RC0805FR-07330RL 330 ohm 0805 resistor | 1 | $0.11 | [DigiKey](https://www.digikey.nl/en/products/detail/yageo/RC0805FR-07330RL/727866) |
 | C1-C4 Samsung CL21B104KBCNNNC 100 nF 50 V X7R 0805 capacitors | 4 | $0.12 | [DigiKey](https://www.digikey.nl/en/products/detail/samsung-electro-mechanics/CL21B104KBCNNNC/3886661) |
 
-**Parts total: $34.29 including the original Rev A PCB order and the planned Rev B RGB parts.** Rev B fabrication is a separate estimate. Shared shipping is pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
+**Parts total: $34.29 including the original PCB order and the planned RGB parts.** Fabrication of the updated board is a separate estimate. Shared shipping is pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
