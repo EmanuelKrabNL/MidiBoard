@@ -32,11 +32,11 @@ For my lil sis, *duhhh...*
 ## What is its purpose?
 ***insert musical sounds and off key piano notes being played by a grizzly bear***
 
-## How I use it
+## how do i actually use this thing?
 
-1. Plug the USB-C port into a computer with a USB data cable. Flash [CircuitPython for the Waveshare ESP32-S3-Zero](https://circuitpython.org/board/waveshare_esp32_s3_zero/).
-2. From the [CircuitPython library bundle](https://circuitpython.org/libraries) for the installed version, copy `adafruit_midi`, `adafruit_hid`, `neopixel.mpy` and `adafruit_pixelbuf.mpy` (when included as a library) into `CIRCUITPY/lib`. Copy [boot.py](firmware/boot.py) and [code.py](firmware/code.py) to the root and reconnect USB with the pads untouched so touch can calibrate.
-3. Pick the CircuitPython USB MIDI input in a DAW or software instrument. The seven copper pads play C through B. The Choc switches change octave down, play a random note, and change octave up. The left slider sends volume (CC7), the right one sends modulation (CC1), and the rotary dial sends host volume up/down. Its push contact is unwired.
+1. Grab a USB-C data cable and plug it into your computer. Flash [CircuitPython for the Waveshare ESP32-S3-Zero](https://circuitpython.org/board/waveshare_esp32_s3_zero/).
+2. Open the [library bundle](https://circuitpython.org/libraries) for your CircuitPython version. Copy `adafruit_midi`, `adafruit_hid`, `neopixel.mpy` and `adafruit_pixelbuf.mpy` (if it's in the bundle) into `CIRCUITPY/lib`. Then put [boot.py](firmware/boot.py) and [code.py](firmware/code.py) straight onto the `CIRCUITPY` drive. Unplug it and plug it back in. Leave the pads alone for a sec while it figures out what no touch feels like lol.
+3. Pick CircuitPython as the USB MIDI input in your music app and load an instrument. The copper pads go from C to B. The three clicky keys are octave down, random note and octave up. The left slider does volume (CC7), the right one does modulation (CC1), and the dial changes your computer's volume. The dial can click too, but i didnt wire up the click.
 
 | Control | ESP32-S3 pins |
 | --- | --- |
@@ -46,14 +46,14 @@ For my lil sis, *duhhh...*
 | Volume / modulation sliders | GPIO10 / GPIO11 |
 | Three RGB LEDs | GPIO12 through U2 and R1 |
 
-## PCB design and fabrication
+## what i changed on the pcb
 
 ![MidiBoard schematic with 5 V LED supply and data buffer](Images/MidiBoard-schematic.png)
 
-- **The updated board** is the current KiCad design. The RGB LEDs run from USB 5 V. They have one 100 nF bypass capacitor each, and a 330 Ω DIN resistor after a 3.3 V-to-5 V buffer. The buffer has its own 100 nF capacitor. See the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro), and [Updated Gerbers](Production/MidiBoard-gerbers.zip).
-- **The original board** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The additional RGB parts in the list below are planned purchases. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 promotional / €3.75 standard fabrication for five 97 × 98 mm two-layer boards before Gerber review, tax and delivery.
-- U1 was designed for the Waveshare ESP32-S3-Zero pinout. The Amazon pack is a Behogan version. Check the actual module pin labels and physical fit before soldering it.
-- KiCad 10.0.4 reports zero electrical or design-rule violations on the updated board. I kept the original LED slots and used a 0.24 mm copper-to-edge rule for routed edges and slots. JLCPCB specifies a 0.20 mm fabrication minimum. The revised board and firmware still need a physical build test.
+- The RGB leds now get 5 V from USB. Each led gets a 100 nF cap, and the 3.3 V data goes through a buffer and a 330 Ω resistor before it hits the first led. The buffer gets its own 100 nF cap too. I put the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro) and [Gerbers](Production/MidiBoard-gerbers.zip) here.
+- I already ordered the [original boards](Midiboard.zip). The leds get 3.3 V on those, so if i build one just for MIDI i can leave D1–D3 empty. I still need to buy the extra RGB parts. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 on sale or €3.75 normally for five 97 × 98 mm two-layer boards, before they check the Gerbers and add tax and shipping.
+- I drew U1 for the Waveshare ESP32-S3-Zero. The one i got from Amazon is from Behogan, so im gonna check the pin labels and see if it fits before soldering it.
+- KiCad 10.0.4 found zero electrical or design-rule errors. I kept the original led slots and used 0.24 mm copper clearance around the routed edges and slots. JLCPCB's minimum is 0.20 mm. I still have to try the updated board and firmware on real hardware.
 
 ## Bill of materials
 
