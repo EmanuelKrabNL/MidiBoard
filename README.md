@@ -48,8 +48,10 @@ For my lil sis, *duhhh...*
 
 ## PCB revisions
 
+![MidiBoard Rev B schematic with 5 V LED supply and data buffer](Images/MidiBoard-rev-b-schematic.png)
+
 - **Rev B** is the current KiCad design. The RGB LEDs run from USB 5 V. They have one 100 nF bypass capacitor each, and a 330 Ω DIN resistor after a 3.3 V-to-5 V buffer. The buffer has its own 100 nF capacitor. See the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro), and [Rev B Gerbers](Production/MidiBoard-rev-b-gerbers.zip).
-- **Rev A** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The Rev B RGB parts in the list below are planned purchases. A new Rev B fab quote is pending.
+- **Rev A** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The Rev B RGB parts in the list below are planned purchases. The [JLCPCB calculator](https://cart.jlcpcb.com/quote?orderType=1) showed €1.87 promotional / €3.75 standard fabrication for five 97 × 98 mm two-layer boards before Gerber review, tax and delivery.
 - U1 was designed for the Waveshare ESP32-S3-Zero pinout. The Amazon pack is a Behogan version. Check the actual module pin labels and physical fit before soldering it.
 - KiCad 10.0.4 reports zero electrical or design-rule violations on Rev B. I kept the original LED slots and used a 0.24 mm copper-to-edge rule for routed edges and slots. JLCPCB specifies a 0.20 mm fabrication minimum. The revised board and firmware still need a physical build test.
 
@@ -68,4 +70,4 @@ For my lil sis, *duhhh...*
 | R1 Yageo RC0805FR-07330RL 330 ohm 0805 resistor | 1 | $0.11 | [DigiKey](https://www.digikey.nl/en/products/detail/yageo/RC0805FR-07330RL/727866) |
 | C1-C4 Samsung CL21B104KBCNNNC 100 nF 50 V X7R 0805 capacitors | 4 | $0.12 | [DigiKey](https://www.digikey.nl/en/products/detail/samsung-electro-mechanics/CL21B104KBCNNNC/3886661) |
 
-**Parts total: $34.29 including the original Rev A PCB order and the planned Rev B RGB parts.** Rev B fabrication and shared shipping are pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
+**Parts total: $34.29 including the original Rev A PCB order and the planned Rev B RGB parts.** Rev B fabrication is a separate estimate. Shared shipping is pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
