@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MidiBoard") (type "KiCad") (uri "${KIPRJMOD}/MidiBoard.pretty") (options "") (descr "MidiBoard touch electrodes"))
+)

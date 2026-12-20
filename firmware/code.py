@@ -1,131 +1,98 @@
-# Based on Kai Pereira's repo, ChatGPT helped with code suggestions and edits, especially explaining how parts of code work since im a beginner in python. Thanks Kai!
-import keypad
+# Based on Kai Pereira's MIDI-Keypad project. Thanks Kai!
 import random
+import time
+
+import adafruit_midi
+import analogio
+import keypad
+import neopixel
+import rotaryio
 import touchio
+import usb_hid
+import usb_midi
+from adafruit_hid.consumer_control import ConsumerControl
+from adafruit_hid.consumer_control_code import ConsumerControlCode
+from adafruit_midi.control_change import ControlChange
 from adafruit_midi.note_off import NoteOff
 from adafruit_midi.note_on import NoteOn
-from adafruit_midi.control_change import ControlChange
 from microcontroller import pin
 
-from kmk.extensions.media_keys import MediaKeys
-from kmk.extensions.rgb import RGB, AnimationModes
-from kmk.keys import KC, Key
-from kmk.kmk_keyboard import KMKKeyboard
-from kmk.modules.encoder import EncoderHandler
-from kmk.modules.midi import MidiKeys
-from kmk.modules.potentiometer import PotentiometerHandler
-from kmk.scanners import Scanner
-from kmk.scanners.keypad import KeysScanner
 
-
-class TouchScanner(Scanner):
-class TouchInputScanner(Scanner):
-    def __init__(self, pins):
-        self.pads = [touchio.TouchIn(p) for p in pins]
-        self.pressed = [False] * len(pins)
-        self.touch_inputs = [touchio.TouchIn(touch_pin) for touch_pin in pins]
-        self.touch_states = [False] * len(pins)
-
-    @property
-    def key_count(self):
-        return len(self.pads)
-        return len(self.touch_inputs)
-
-    def scan_for_changes(self):
-        for i, pad in enumerate(self.pads):
-            touched = pad.value
-            if touched != self.pressed[i]:
-                self.pressed[i] = touched
-                return keypad.Event(i + self.offset, touched)
-        for touch_index, touch_input in enumerate(self.touch_inputs):
-            is_touched = touch_input.value
-            if is_touched != self.touch_states[touch_index]:
-                self.touch_states[touch_index] = is_touched
-                return keypad.Event(touch_index + self.offset, is_touched)
-
-
-keyboard = KMKKeyboard()
-midi = MidiKeys()
-media_keys = MediaKeys()
-
-octave_shift = 0
-scale = [60, 62, 64, 65, 67, 69, 71]
-
-
-class NoteKey(Key):
-    def __init__(self, note):
-        self.note = note
-        self.active_note = None
-
-    def on_press(self, keyboard, coord_int=None):
-        self.active_note = self.note + octave_shift * 12
-        midi.send(NoteOn(self.active_note, 100))
-
-    def on_release(self, keyboard, coord_int=None):
-        if self.active_note is not None:
-            midi.send(NoteOff(self.active_note, 0))
-            self.active_note = None
-
-
-class RandomNoteKey(Key):
-    def __init__(self):
-        self.active_note = None
-
-    def on_press(self, keyboard, coord_int=None):
-        self.active_note = random.choice(scale) + octave_shift * 12
-        midi.send(NoteOn(self.active_note, 100))
-
-    def on_release(self, keyboard, coord_int=None):
-        if self.active_note is not None:
-            midi.send(NoteOff(self.active_note, 0))
-            self.active_note = None
-
-
-class OctaveKey(Key):
-    def __init__(self, amount):
-        self.amount = amount
-
-    def on_press(self, keyboard, coord_int=None):
-        global octave_shift
-        octave_shift = max(-2, min(2, octave_shift + self.amount))
-        print("Octave:", octave_shift)
-        print("Octaaf:", octave_shift)
-
-
-keyboard.matrix = [
-    # Touch pads 1-7 (keys 0-6)
-    TouchScanner([pin.GPIO13, pin.GPIO12, pin.GPIO11, pin.GPIO10, pin.GPIO9, pin.GPIO8, pin.GPIO7]),
-    # Switches left, middle, right (keys 7-9)
-    KeysScanner([pin.GPIO4, pin.GPIO5, pin.GPIO6], value_when_pressed=False, pull=True),
-    TouchInputScanner([pin.GPIO1, pin.GPIO2, pin.GPIO3, pin.GPIO4, pin.GPIO5, pin.GPIO6, pin.GPIO7]),
-    KeysScanner([pin.GPIO44, pin.GPIO43, pin.GPIO13], value_when_pressed=False, pull=True),
-]
-
-keyboard.keymap = [[
-    NoteKey(60), NoteKey(62), NoteKey(64), NoteKey(65),
-    NoteKey(67), NoteKey(69), NoteKey(71),
-    OctaveKey(-1), RandomNoteKey(), OctaveKey(1),
-]]
-
-encoder = EncoderHandler()
-encoder.pins = ((pin.GPIO43, pin.GPIO44, None),)
-encoder.pins = ((pin.GPIO8, pin.GPIO9, None),)
-encoder.map = [((KC.VOLD, KC.VOLU, KC.NO),)]
-
-sliders = PotentiometerHandler()
-sliders.pins = (
-    (pin.GPIO2, lambda state: midi.send(ControlChange(1, state.position))),
-    (pin.GPIO1, lambda state: midi.send(ControlChange(7, state.position))),
-    (pin.GPIO10, lambda state: midi.send(ControlChange(7, state.position))),
-    (pin.GPIO11, lambda state: midi.send(ControlChange(1, state.position))),
+# Pin numbers follow the MidiBoard KiCad schematic.
+TOUCH_PINS = (
+    pin.GPIO1, pin.GPIO2, pin.GPIO3, pin.GPIO4,
+    pin.GPIO5, pin.GPIO6, pin.GPIO7,
 )
+SWITCH_PINS = (pin.GPIO13, pin.GPIO43, pin.GPIO44)  # left, middle, right
+SCALE = (60, 62, 64, 65, 67, 69, 71)  # C D E F G A B
+PIXEL_COUNT = 3
 
-keyboard.modules = [midi, encoder, sliders]
-keyboard.extensions = [
-    media_keys,
-    RGB(pixel_pin=pin.GPIO3, num_pixels=3, val_default=80, animation_mode=AnimationModes.RAINBOW),
-    RGB(pixel_pin=pin.GPIO12, num_pixels=3, val_default=80, animation_mode=AnimationModes.RAINBOW),
-]
+midi_out = next(port for port in usb_midi.ports if isinstance(port, usb_midi.PortOut))
+midi = adafruit_midi.MIDI(midi_out=midi_out, out_channel=0)
+media = ConsumerControl(usb_hid.devices)
 
-if __name__ == '__main__':
-    keyboard.go()
+touch_pads = tuple(touchio.TouchIn(gpio) for gpio in TOUCH_PINS)
+switches = keypad.Keys(SWITCH_PINS, value_when_pressed=False, pull=True)
+encoder = rotaryio.IncrementalEncoder(pin.GPIO8, pin.GPIO9)
+sliders = (analogio.AnalogIn(pin.GPIO10), analogio.AnalogIn(pin.GPIO11))
+pixels = neopixel.NeoPixel(pin.GPIO12, PIXEL_COUNT, brightness=0.15)
+
+# CC7 is volume and CC1 is modulation. Use a little hysteresis to avoid jitter.
+slider_values = [None, None]
+octave = 0
+active_notes = [None] * (len(SCALE) + 1)
+previous_encoder = encoder.position
+next_slider_sample = 0.0
+last_color = None
+octave_colors = ((32, 0, 48), (0, 16, 48), (0, 36, 16), (48, 24, 0), (48, 0, 0))
+
+
+def update_note(key, pressed, base_note):
+    note = active_notes[key]
+    if pressed and note is None:
+        note = base_note + 12 * octave
+        # The random switch and a touch pad can share a pitch.
+        if note not in active_notes:
+            midi.send(NoteOn(note, 100))
+        active_notes[key] = note
+    elif not pressed and note is not None:
+        active_notes[key] = None
+        if note not in active_notes:
+            midi.send(NoteOff(note, 0))
+
+
+while True:
+    for key, pad in enumerate(touch_pads):
+        update_note(key, pad.value, SCALE[key])
+
+    event = switches.events.get()
+    while event is not None:
+        if event.key_number == 1:
+            update_note(len(SCALE), event.pressed, random.choice(SCALE) if event.pressed else 0)
+        elif event.pressed:
+            step = -1 if event.key_number == 0 else 1
+            octave = max(-2, min(2, octave + step))
+            print("Octaaf:", octave)
+        event = switches.events.get()
+
+    position = encoder.position
+    if position != previous_encoder:
+        direction = ConsumerControlCode.VOLUME_INCREMENT if position > previous_encoder else ConsumerControlCode.VOLUME_DECREMENT
+        media.send(direction)
+        previous_encoder += 1 if position > previous_encoder else -1
+
+    now = time.monotonic()
+    if now >= next_slider_sample:
+        for index, (slider, control) in enumerate(zip(sliders, (7, 1))):
+            value = slider.value * 127 // 65535
+            previous = slider_values[index]
+            if previous is None or abs(previous - value) >= 2 or (value in (0, 127) and value != previous):
+                midi.send(ControlChange(control, value))
+                slider_values[index] = value
+        next_slider_sample = now + 0.025
+
+    color = (48, 48, 48) if any(note is not None for note in active_notes) else octave_colors[octave + 2]
+    if color != last_color:
+        pixels.fill(color)
+        last_color = color
+    time.sleep(0.005)

@@ -1,4 +1,7 @@
 # MIDIBOARD
+
+![MidiBoard Rev B 3D render](Images/MidiBoard-rev-b.png)
+
 ## What is this project?
 Well, basically a simplified mini keyboard for my little sister.
 Shes saying she wants to play piano, so i built her one! (Hopefully she wanted to play the piano because her cool brother also plays drums and piano, *rightttt..???*)
@@ -15,13 +18,9 @@ I have put the letters of the notes on the midi device which is supported by the
 ## What can my midiboard do?
 The left mechanical switch makes you go an octave lower, the right one makes you go an octave higher, and the middle one plays a random key!
 The left slider 'does' the audio/volume, and the right one modulation!
-Ive also added lights cause why not!
+I also added three little lights. Their color shows the octave and they light up white while I hold a note.
 
 
-<img width="780" height="781" alt="PCBfullMidiboard" src="https://github.com/user-attachments/assets/58c155f2-f3ca-4112-a641-4f0e96289148" />
-<img width="1377" height="768" alt="SchematicsMidiboard" src="https://github.com/user-attachments/assets/9d1ade43-c5cc-4bfa-b06e-8998b87861ad" />
-<img width="1130" height="670" alt="image" src="https://github.com/user-attachments/assets/2a0da664-1e10-4d49-9f66-0e3644ad7894" />
-<img width="787" height="677" alt="image" src="https://github.com/user-attachments/assets/845ce102-3e3c-471e-8651-b4e14ba0e8c9" />
 
 
 
@@ -33,7 +32,26 @@ For my lil sis, *duhhh...*
 ## What is its purpose?
 ***insert musical sounds and off key piano notes being played by a grizzly bear***
 
+## How I use it
 
+1. Plug the USB-C port into a computer with a USB data cable. Flash [CircuitPython for the Waveshare ESP32-S3-Zero](https://circuitpython.org/board/waveshare_esp32_s3_zero/).
+2. From the [CircuitPython library bundle](https://circuitpython.org/libraries) for the installed version, copy `adafruit_midi`, `adafruit_hid`, `neopixel.mpy` and `adafruit_pixelbuf.mpy` (when included as a library) into `CIRCUITPY/lib`. Copy [boot.py](firmware/boot.py) and [code.py](firmware/code.py) to the root and reconnect USB with the pads untouched so touch can calibrate.
+3. Pick the CircuitPython USB MIDI input in a DAW or software instrument. The seven copper pads play C through B. The Choc switches change octave down, play a random note, and change octave up. The left slider sends volume (CC7), the right one sends modulation (CC1), and the rotary dial sends host volume up/down. Its push contact is unwired.
+
+| Control | ESP32-S3 pins |
+| --- | --- |
+| Touch pads C to B | GPIO1 to GPIO7 |
+| Left, middle and right Choc switches | GPIO13, GPIO43 (TX), GPIO44 (RX) |
+| Encoder A/B | GPIO8 / GPIO9 |
+| Volume / modulation sliders | GPIO10 / GPIO11 |
+| Three RGB LEDs | GPIO12 through U2 and R1 |
+
+## PCB revisions
+
+- **Rev B** is the current KiCad design. The RGB LEDs run from USB 5 V. They have one 100 nF bypass capacitor each, and a 330 Ω DIN resistor after a 3.3 V-to-5 V buffer. The buffer has its own 100 nF capacitor. See the [schematic](Images/Midiboard.svg), [KiCad project](Production/Midiboard.kicad_pro), and [Rev B Gerbers](Production/MidiBoard-rev-b-gerbers.zip).
+- **Rev A** is the original board order and the [original Gerber package](Midiboard.zip). The original board connects the RGB LEDs to 3.3 V. Leave D1–D3 unpopulated if building a MIDI-only prototype on that PCB. The Rev B RGB parts in the list below are planned purchases. A new Rev B fab quote is pending.
+- U1 was designed for the Waveshare ESP32-S3-Zero pinout. The Amazon pack is a Behogan version. Check the actual module pin labels and physical fit before soldering it.
+- KiCad 10.0.4 reports zero electrical or design-rule violations on Rev B. I kept the original LED slots and used a 0.24 mm copper-to-edge rule for routed edges and slots. JLCPCB specifies a 0.20 mm fabrication minimum. The revised board and firmware still need a physical build test.
 
 ## Bill of materials
 
@@ -43,8 +61,11 @@ For my lil sis, *duhhh...*
 | Rotary Encoder EC11 20mm with push button | 1 | $0.82 | [Tinytronics](https://www.tinytronics.nl/nl/schakelaars/manuele-schakelaars/rotary-encoders/rotary-encoder-ec11-20mm) |
 | Adafruit 4960 SK6812MINI-E LEDs, pack of 10 | 1 | $2.95 | [DigiKey](https://www.digikey.com/en/products/detail/adafruit-industries-llc/4960/14302512) |
 | Behogan ESP32-S3 Zero-compatible boards, pack of 2 | 1 | $13.41 | [Amazon.nl](https://www.amazon.nl/dp/B0FN3T15B3) |
-| MidiBoard bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB order](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
+| MidiBoard Rev A bare PCB fabrication, pack of 5 | 1 | $3.98 | [JLCPCB](https://jlcpcb.com/user-center/orderDetails/?batchNum=W2026112307093001&type=myOrdersBatchSecendLevelRecordNoPay&batchOrderStatus=fileReview&batchBookingStatus=0&orderType=order_pcb,order_tdp) |
 | Kailh Choc low-profile switches | 3 | $2.52 | [AliExpress](https://www.aliexpress.com/item/1005008883418065.html) |
 | MBK 1u Choc V1 keycap | 3 | $0.38 | [Keebio](https://keeb.io/products/mbk-keycaps?variant=40261007147102) |
+| U2 TI SN74AHCT1G125DBVR 5 V logic buffer (SOT-23-5) | 1 | $0.16 | [DigiKey](https://www.digikey.nl/en/products/detail/texas-instruments/SN74AHCT1G125DBVR/376028) |
+| R1 Yageo RC0805FR-07330RL 330 ohm 0805 resistor | 1 | $0.11 | [DigiKey](https://www.digikey.nl/en/products/detail/yageo/RC0805FR-07330RL/727866) |
+| C1-C4 Samsung CL21B104KBCNNNC 100 nF 50 V X7R 0805 capacitors | 4 | $0.12 | [DigiKey](https://www.digikey.nl/en/products/detail/samsung-electro-mechanics/CL21B104KBCNNNC/3886661) |
 
-**Parts total: $33.54. The EC11 encoder cost €0.75; fit and pinout need verification. The ESP32 pack cost €12.26; pinout and footprint compatibility still need confirmation. The PCB price is €3.64 converted to approximately $3.98 on 29 November 2026.** The capacitive touch electrodes are part of the fabricated PCB. Shipping and taxes are still to be confirmed. See [BOM.csv](BOM.csv) for the Half Life export.
+**Parts total: $34.29 including the original Rev A PCB order and the planned Rev B RGB parts.** Rev B fabrication and shared shipping are pending. The touch electrodes are part of the PCB. See [BOM.csv](BOM.csv).
