@@ -1,4 +1,3 @@
-# Based on Kai Pereira's MIDI-Keypad project. Thanks Kai!
 import random
 import time
 
@@ -18,13 +17,12 @@ from adafruit_midi.note_on import NoteOn
 from microcontroller import pin
 
 
-# Pin numbers follow the MidiBoard KiCad schematic.
 TOUCH_PINS = (
     pin.GPIO1, pin.GPIO2, pin.GPIO3, pin.GPIO4,
     pin.GPIO5, pin.GPIO6, pin.GPIO7,
 )
-SWITCH_PINS = (pin.GPIO13, pin.GPIO43, pin.GPIO44)  # left, middle, right
-SCALE = (60, 62, 64, 65, 67, 69, 71)  # C D E F G A B
+SWITCH_PINS = (pin.GPIO13, pin.GPIO43, pin.GPIO44)
+SCALE = (60, 62, 64, 65, 67, 69, 71)
 PIXEL_COUNT = 3
 
 midi_out = next(port for port in usb_midi.ports if isinstance(port, usb_midi.PortOut))
@@ -37,7 +35,6 @@ encoder = rotaryio.IncrementalEncoder(pin.GPIO8, pin.GPIO9)
 sliders = (analogio.AnalogIn(pin.GPIO10), analogio.AnalogIn(pin.GPIO11))
 pixels = neopixel.NeoPixel(pin.GPIO12, PIXEL_COUNT, brightness=0.15)
 
-# CC7 is volume and CC1 is modulation. Use a little hysteresis to avoid jitter.
 slider_values = [None, None]
 octave = 0
 active_notes = [None] * (len(SCALE) + 1)
@@ -51,7 +48,6 @@ def update_note(key, pressed, base_note):
     note = active_notes[key]
     if pressed and note is None:
         note = base_note + 12 * octave
-        # The random switch and a touch pad can share a pitch.
         if note not in active_notes:
             midi.send(NoteOn(note, 100))
         active_notes[key] = note

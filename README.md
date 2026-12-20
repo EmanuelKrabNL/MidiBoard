@@ -34,6 +34,8 @@ For my lil sis, *duhhh...*
 
 ## how do i actually use this thing?
 
+The original firmware was based on [Kai Pereira’s MIDI-Keypad project](https://github.com/KaiPereira/MIDI-Keypad). Thanks Kai!
+
 1. Grab a USB-C data cable and plug it into your computer. Flash [CircuitPython for the Waveshare ESP32-S3-Zero](https://circuitpython.org/board/waveshare_esp32_s3_zero/).
 2. Open the [library bundle](https://circuitpython.org/libraries) for your CircuitPython version. Copy adafruit_midi, adafruit_hid, neopixel.mpy and adafruit_pixelbuf.mpy (if it's in the bundle) into CIRCUITPY/lib. Then put [boot.py](firmware/boot.py) and [code.py](firmware/code.py) straight onto the CIRCUITPY drive. Unplug it and plug it back in. Leave the pads alone for a sec while it figures out what no touch feels like lol.
 3. Pick CircuitPython as the USB MIDI input in your music app and load an instrument. The copper pads go from C to B. The three clicky keys are octave down, random note and octave up. The left slider does volume (CC7), the right one does modulation (CC1), and the dial changes your computer's volume. The dial can click too, but i didnt wire up the click.
